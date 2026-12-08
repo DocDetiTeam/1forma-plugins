@@ -1,0 +1,30 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "1forma",
+  "version": "2.4.0",
+  "description": "«Первая Форма» (1Forma) для сотрудников: сервер MCP с входом по OAuth, правила «запись только после вашего «да»» и готовые сценарии (skills) для задач, календаря и комментариев.",
+  "author": {
+    "name": "DocDetiTeam"
+  },
+  "homepage": "https://github.com/DocDetiTeam/1forma-plugins",
+  "repository": "https://github.com/DocDetiTeam/1forma-plugins",
+  "keywords": [
+    "1forma",
+    "mcp",
+    "oauth"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "1Forma",
+        "shortDescription": "Подключение к «Первой Форме» для сотрудников",
+        "developerName": "DocDetiTeam",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ]
+      }
+    }
+  }
+}

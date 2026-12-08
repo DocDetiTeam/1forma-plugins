@@ -1,0 +1,16 @@
+{
+  "name": "opencode-1forma",
+  "version": "2.4.0",
+  "description": "«Первая Форма» (1Forma) для сотрудников: сервер MCP с входом по OAuth, правила «запись только после вашего «да»» и готовые сценарии (skills) для задач, календаря и комментариев.",
+  "type": "module",
+  "exports": {
+    ".": "./index.js"
+  },
+  "files": [
+    "index.js",
+    "skills"
+  ],
+  "dependencies": {
+    "@opencode/plugin": "^2.4.5"
+  }
+}

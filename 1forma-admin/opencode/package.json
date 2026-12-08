@@ -1,0 +1,16 @@
+{
+  "name": "opencode-1forma-admin",
+  "version": "2.4.0",
+  "description": "«Первая Форма» (1Forma) для администраторов 1Forma: сервер MCP с входом по OAuth, все tools сервера, правила записи и сценарии (skills) обследования и изменения процессов.",
+  "type": "module",
+  "exports": {
+    ".": "./index.js"
+  },
+  "files": [
+    "index.js",
+    "skills"
+  ],
+  "dependencies": {
+    "@opencode/plugin": "^2.4.5"
+  }
+}

@@ -1,0 +1,12 @@
+# Сгенерировано scripts/plugins_sync.py — не править: правки потеряются.
+# Пакет DeepSeek Harness только с настройкой: подключает сервер MCP 1Forma, вход по OAuth.
+- insert:
+    - id: mcp-1forma
+      name: '@deepseek-ai/dsh-mcp-client'
+      inject: [credentials]
+      config:
+        serverName: 1forma
+        transport: streamable-http
+        url: https://mcp-1forma.24flowbot.ru/mcp
+        oauth:
+          credentialKey: mcp-client/1forma

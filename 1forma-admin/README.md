@@ -28,7 +28,8 @@ codex plugin add 1forma-admin@1forma
 codex mcp login 1forma
 ```
 
-Подтверждение записей — настройка пользователя, не плагина: добавьте в `~/.codex/config.toml`
+Codex берёт плагин из `.codex-plugin/`: видны все tools сервера. Подтверждение записей — настройка пользователя, не
+плагина: добавьте в `~/.codex/config.toml`
 
 ```toml
 [plugins."1forma-admin@1forma".mcp_servers.1forma]
@@ -81,8 +82,9 @@ opencode plugin add 'github:DocDetiTeam/1forma-plugins::path:1forma-admin/openco
 
 ### Другие клиенты, читающие Agent Plugins 1.0
 
-Корень плагина содержит `plugin.json` и `mcp.json` по стандарту https://agent-plugins.org: добавьте маркетплейс или
-папку плагина способом своего клиента.
+Корневой `plugin.json` — без `$schema` (иначе Codex прячет большую часть tools сервера), поэтому клиент Agent Plugins
+1.0 может не опознать плагин как Agent Plugin. `mcp.json` в формате https://agent-plugins.org остаётся для клиентов,
+которые его читают: добавьте маркетплейс или папку плагина способом своего клиента.
 
 ## Вход по заголовкам
 

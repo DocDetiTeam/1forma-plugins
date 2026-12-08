@@ -2,7 +2,7 @@
 
 # Плагины 1Forma для ИИ-клиентов
 
-Плагины подключают MCP-сервер платформы «Первая Форма» (1Forma) `https://mcp-1forma.24flowbot.ru/mcp` с входом по OAuth и добавляют правила работы и готовые сценарии (skills). Версия плагинов: 2.4.0.
+Плагины подключают MCP-сервер платформы «Первая Форма» (1Forma) `https://mcp-1forma.24flowbot.ru/mcp` с входом по OAuth и добавляют правила работы и готовые сценарии (skills). Версия плагинов: 2.4.1.
 
 | Плагин | Для кого | Что внутри |
 | --- | --- | --- |
@@ -11,7 +11,7 @@
 
 Плагин выбирает только состав правил и сценариев; права определяет сервер по вашей учётной записи.
 
-Поддержаны Claude Code, OpenAI Codex, GitHub Copilot CLI и VS Code, Cursor (Grok Build), Antigravity, Gemini CLI, OpenCode, DeepSeek Harness и любой клиент с форматом Agent Plugins 1.0. Команды ниже — для плагина `1forma`; для администратора замените имя на `1forma-admin`.
+Поддержаны Claude Code, OpenAI Codex, GitHub Copilot CLI и VS Code, Cursor (Grok Build), Antigravity, Gemini CLI, OpenCode и DeepSeek Harness; клиент только с форматом Agent Plugins 1.0 — см. ниже. Команды ниже — для плагина `1forma`; для администратора замените имя на `1forma-admin`.
 
 ## Установка
 
@@ -35,7 +35,8 @@ codex plugin add 1forma@1forma
 codex mcp login 1forma
 ```
 
-Подтверждение записей — настройка пользователя, не плагина: добавьте в `~/.codex/config.toml`
+Codex берёт плагин из `.codex-plugin/`: видны все tools сервера. Подтверждение записей — настройка пользователя, не
+плагина: добавьте в `~/.codex/config.toml`
 
 ```toml
 [plugins."1forma@1forma".mcp_servers.1forma]
@@ -88,8 +89,9 @@ opencode plugin add 'github:DocDetiTeam/1forma-plugins::path:1forma/opencode'
 
 ### Другие клиенты, читающие Agent Plugins 1.0
 
-Корень плагина содержит `plugin.json` и `mcp.json` по стандарту https://agent-plugins.org: добавьте маркетплейс или
-папку плагина способом своего клиента.
+Корневой `plugin.json` — без `$schema` (иначе Codex прячет большую часть tools сервера), поэтому клиент Agent Plugins
+1.0 может не опознать плагин как Agent Plugin. `mcp.json` в формате https://agent-plugins.org остаётся для клиентов,
+которые его читают: добавьте маркетплейс или папку плагина способом своего клиента.
 
 ## Вход по заголовкам
 

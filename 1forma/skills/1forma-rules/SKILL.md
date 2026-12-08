@@ -85,7 +85,7 @@ Antigravity; в веб-клиентах этот текст вставляют �
 |---|---|---|
 | Проверить подключение | `ping` → `configuration_get` → ресурс `oneforma://server/info` | `ping` отвечает сам сервер и 1Forma не проверяет; вход проверяет `configuration_get` |
 | Найти процесс (категорию) | `subcategories_tree` → `subcategory_states`, `subcategory_steps` | ID бери из ответа |
-| Мои задачи | `tasks_discover_scoped` (категория обязательна, свой ID исполнителя) → `tasks_get` | по всем категориям одним вызовом нельзя |
+| Мои задачи | `tasks_discover_scoped` со своим `performer_user_id`, категория не нужна → `tasks_get` | чужой ID исполнителя — только администратору |
 | Прочитать задачу | `tasks_get`, `tasks_extparams_get`, `tasks_comments_list`, `tasks_timeline_and_files` | — |
 | Создать задачу | `tasks_template_get` → `tasks_create_plain` → `tasks_get` | пробного вызова нет: первый вызов создаёт задачу и может уведомить людей |
 | Комментарий | `tasks_comments_list` → `tasks_comment_recipients_get` → `tasks_add_comment` или `tasks_add_comment_advanced` → `tasks_comments_list` | П-ЗАП, П4, П5; изменить или удалить свой — `tasks_comment_update`, `tasks_comment_delete` |

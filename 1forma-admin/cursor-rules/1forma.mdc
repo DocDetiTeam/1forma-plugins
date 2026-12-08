@@ -131,7 +131,7 @@ Tools по темам — `oneforma://tools/catalog` и `oneforma://tools/{domai
 | Обследовать категорию | prompt `survey_category` или `oneforma://guide/change-process` |
 | Подготовить ТЗ | prompt `prepare_change_spec`; шаблон — `oneforma://templates/spec` |
 | Исполнить утверждённое ТЗ | prompt `apply_approved_change`; приёмка — `oneforma://guide/verification` |
-| Работа с задачами пользователя | те же tools, что у пользователя: `tasks_get`, `tasks_extparams_set` (с `dry_run`), `tasks_steps_available` → `tasks_change_step`, `tasks_add_comment` |
+| Работа с задачами пользователя | те же tools, что у пользователя: `tasks_get`, `tasks_extparams_set`, `tasks_steps_available` → `tasks_change_step`, `tasks_add_comment` (все с `dry_run`: без него — план) |
 | Права и доступ | prompt `diagnose_access`, `admin_user_subcategory_access_summary` |
 | Ответ записи потерян | прочитать объект; prompt `unknown_write_result` |
 | Нужной операции нет | prompt `request_new_tool` |
@@ -180,5 +180,5 @@ Prompts — готовый порядок работы. Prompt запускае�
 
 ## Сверка
 
-Правила сверены с сервером 2.5 (08.12.2026). При расхождении главнее `instructions`, ресурсы и список tools сервера;
+Правила сверены с сервером 2.6 (08.12.2026). При расхождении главнее `instructions`, ресурсы и список tools сервера;
 чтобы обновить эти правила, скажите агенту «Настрой проект» — он сравнит файл с сервером и покажет разницу.

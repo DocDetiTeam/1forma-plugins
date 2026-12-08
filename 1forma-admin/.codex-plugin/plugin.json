@@ -1,6 +1,6 @@
 {
   "name": "1forma-admin",
-  "version": "2.4.2",
+  "version": "2.5.0",
   "description": "«Первая Форма» (1Forma) для администраторов 1Forma: сервер MCP с входом по OAuth, все tools сервера, правила записи и сценарии (skills) обследования и изменения процессов.",
   "author": {
     "name": "DocDetiTeam"

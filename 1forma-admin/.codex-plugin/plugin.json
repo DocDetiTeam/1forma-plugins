@@ -1,0 +1,27 @@
+{
+  "name": "1forma-admin",
+  "version": "2.4.1",
+  "description": "«Первая Форма» (1Forma) для администраторов 1Forma: сервер MCP с входом по OAuth, все tools сервера, правила записи и сценарии (skills) обследования и изменения процессов.",
+  "author": {
+    "name": "DocDetiTeam"
+  },
+  "homepage": "https://github.com/DocDetiTeam/1forma-plugins",
+  "repository": "https://github.com/DocDetiTeam/1forma-plugins",
+  "keywords": [
+    "1forma",
+    "mcp",
+    "oauth"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "1Forma (администратор)",
+    "shortDescription": "Подключение к «Первой Форме» для администраторов",
+    "developerName": "DocDetiTeam",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ]
+  }
+}

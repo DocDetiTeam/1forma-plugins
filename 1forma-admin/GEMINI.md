@@ -36,7 +36,9 @@ Copilot, Devin, Antigravity; в веб-клиентах этот текст вс
 5. После записи прочитай объект тем же чтением и покажи результат. Ответ потерян, таймаут или ошибка 5xx — сначала
    прочитай объект, запись не повторяй.
 6. В клиенте с карточками (MCP Apps) клик «Разрешить один раз» на карточке с планом — тоже подтверждение: карточка
-   сама пишет и читает объект, вызов не повторяй.
+   сама пишет и читает объект, вызов не повторяй, «да/нет» в чате не спрашивай. Вызов с планом — последний в ходе
+   (контекст — до него, П14): следующая карточка скроет эту.
+   Чтение tools с карточкой (`list`, `get`, `list_folders`, `zip`) тоже карточка: не вызывай их после плана.
 
 Пример. Пользователь: «Напиши в задачу 900001 комментарий, что мы взяли её в работу».
 ИИ читает задачу (`tasks_info_parts_get`) и её комментарии (`tasks_comments_query`), затем пишет: «Задача 900001 «<название>».
@@ -130,7 +132,7 @@ Tools по темам — `oneforma://tools/catalog` и `oneforma://tools/{domai
 | Обследовать категорию | prompt `survey_category` или `oneforma://guide/change-process` |
 | Подготовить ТЗ | prompt `prepare_change_spec`; шаблон — `oneforma://templates/spec` |
 | Исполнить утверждённое ТЗ | prompt `apply_approved_change`; приёмка — `oneforma://guide/verification` |
-| Создать задачу | `tasks_template_get` с `draft`: форма сама создаёт задачу — жди её, `tasks_create`/`tasks_create_plain` после неё не вызывай; без виджетов `tasks_create_plain` с `dry_run` → «да» |
+| Создать задачу | `tasks_template_get` с `draft` из всего названного показывает форму: попроси заполнить и нажать «Создать один раз» (это согласие); не пиши, что формы не видно, поля в чате не собирай, план не показывай, `tasks_create`/`tasks_create_plain` не вызывай; без виджетов `tasks_create_plain` с `dry_run` → «да» |
 | Работа с задачами пользователя | те же tools, что у пользователя: `tasks_info_parts_get`, `tasks_extparams_set`, `tasks_steps_available` → `tasks_change_step`, `tasks_add_comment` (все с `dry_run`: без него — план) |
 | Права и доступ | prompt `diagnose_access`, `admin_user_subcategory_access_summary` |
 | Ответ записи потерян | прочитать объект; prompt `unknown_write_result` |

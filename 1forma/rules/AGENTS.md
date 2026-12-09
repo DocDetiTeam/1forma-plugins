@@ -86,7 +86,7 @@ Antigravity; в веб-клиентах этот текст вставляют �
 | Найти процесс (категорию) | `subcategories_tree` → `subcategory_states`, `subcategory_steps` | ID бери из ответа |
 | Мои задачи | `tasks_discover_scoped` со своим `performer_user_id`, категория не нужна | чужой ID исполнителя — только администратору |
 | Прочитать задачу | `tasks_get`, `tasks_extparams_get`, `tasks_comments_list`, `tasks_timeline_and_files` | — |
-| Создать задачу | `tasks_template_get` → `tasks_create_plain` (план) → «да» → `dry_run=false` → `tasks_get` | создание может уведомить людей |
+| Создать задачу | `tasks_template_get` с `draft` → форма, жди её; без виджетов `tasks_create_plain` → «да» | может уведомить людей |
 | Комментарий | `tasks_comments_query` → `tasks_comment_recipients_get` → `tasks_add_comment` или `tasks_add_comment_advanced` → `tasks_comments_query` | П-ЗАП, П4, П5; вызов без `dry_run` — план, публикация — `dry_run=false`; изменить или удалить свой — `tasks_comment_update`, `tasks_comment_delete` |
 | Поля задачи | `tasks_extparams_get` → `tasks_extparams_set` с `dry_run=true` → «да» → `dry_run=false` → `tasks_extparams_get` | форматы — `oneforma://reference/extparam-types`; prompt `task_extparams_update`; запись запускает правила и уведомления |
 | Перевести задачу | `tasks_steps_available` → `tasks_change_step` (свой `initiator_user_id`; план) → «да» → `dry_run=false` → `tasks_info_parts_get` | П6 |
@@ -129,5 +129,5 @@ Prompts — готовый порядок работы. Prompt запускае�
 
 ## Сверка
 
-Правила сверены с сервером 2.6 (08.12.2026). При расхождении главнее `instructions`, ресурсы и список tools сервера;
+Правила сверены с сервером 2.7 (08.12.2026). При расхождении главнее `instructions`, ресурсы и список tools сервера;
 чтобы обновить эти правила, скажите агенту «Настрой проект» — он сравнит файл с сервером и покажет разницу.

@@ -2,6 +2,6 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "1forma",
   "displayName": "1Forma",
-  "version": "2.7.4",
+  "version": "2.7.5",
   "description": "«Первая Форма» (1Forma) для сотрудников: сервер MCP с входом по OAuth, правила «запись только после вашего «да»» и готовые сценарии (skills) для задач, календаря и комментариев."
 }

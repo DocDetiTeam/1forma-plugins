@@ -135,6 +135,7 @@ Tools по темам — `oneforma://tools/catalog` и `oneforma://tools/{domai
 | Обследовать категорию | prompt `survey_category` или `oneforma://guide/change-process` |
 | Подготовить ТЗ | prompt `prepare_change_spec`; шаблон — `oneforma://templates/spec` |
 | Исполнить утверждённое ТЗ | prompt `apply_approved_change`; приёмка — `oneforma://guide/verification` |
+| Создать задачу | `tasks_template_get` с `draft`: форма сама создаёт задачу — жди её, `tasks_create`/`tasks_create_plain` после неё не вызывай; без виджетов `tasks_create_plain` с `dry_run` → «да» |
 | Работа с задачами пользователя | те же tools, что у пользователя: `tasks_info_parts_get`, `tasks_extparams_set`, `tasks_steps_available` → `tasks_change_step`, `tasks_add_comment` (все с `dry_run`: без него — план) |
 | Права и доступ | prompt `diagnose_access`, `admin_user_subcategory_access_summary` |
 | Ответ записи потерян | прочитать объект; prompt `unknown_write_result` |

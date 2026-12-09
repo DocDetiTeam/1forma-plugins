@@ -28,8 +28,8 @@ disable-model-invocation: true
 1. Найди чтение того же объекта: строка «Next:» в описании tool; если её нет — каталог домена `oneforma://tools/{domain}` (домен tool указан в `oneforma://tools/catalog`). Частые случаи:
    - создана ли задача — сначала ответ создания: ID в `task_id` или в `response.value`, а `readback_error: task_create_readback_unavailable` при `ok: true` — не сбой; ID нет — `tasks_discover_scoped(subcat_id, open_only=False, limit, offset)` по страницам и `tasks_get(task_id)` кандидатов со своим заголовком или служебной строкой маркера;
    - поле задачи — `tasks_extparams_get(task_id)`;
-   - переход — `tasks_get(task_id)` и история `tasks_relations(action="stephistory", task_id)`;
-   - комментарий — `tasks_comments_list(task_id)`;
+   - переход — `tasks_info_parts_get(task_id)` и история `tasks_relations(action="stephistory", task_id)`;
+   - комментарий — `tasks_comments_query(payload)` с `task_id` в `payload`;
    - встреча — `calendar_events_list(date_from, date_to)` за время встречи и `calendar_event_get(key)`; создание без ключа — по началу и концу встречи;
    - настройки и поля категории — без прав администратора 1Forma прочитать их нельзя — попроси администратора прочитать их.
 2. Прочитай объект и сравни с тем, что должна была сделать запись, и с состоянием «до» (чтение перед записью или резервная копия, если tool её сохранил).

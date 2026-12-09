@@ -42,9 +42,9 @@ Antigravity; в веб-клиентах этот текст вставляют �
    сама пишет и читает объект, вызов не повторяй.
 
 Пример. Пользователь: «Напиши в задачу 900001 комментарий, что мы взяли её в работу».
-ИИ читает задачу (`tasks_get`) и её комментарии (`tasks_comments_list`), затем пишет: «Задача 900001 «<название>».
+ИИ читает задачу (`tasks_info_parts_get`) и её комментарии (`tasks_comments_query`), затем пишет: «Задача 900001 «<название>».
 Комментарий от вашего имени: «Взяли задачу в работу.» Уведомление получат: <адресаты>. Отправить? да/нет».
-Пользователь: «да» → `tasks_add_comment` → `tasks_comments_list` → «Комментарий опубликован».
+Пользователь: «да» → `tasks_add_comment` → `tasks_comments_query` → «Комментарий опубликован».
 Пользователь: «да, но добавь, что ответим завтра» — это новый текст: показать его и снова спросить.
 
 ## Остальные правила
@@ -75,9 +75,10 @@ Antigravity; в веб-клиентах этот текст вставляют �
   нужного для задачи.
 - **П12.** В ответе с ошибкой есть `hint` — следуй ему.
 - **П13.** Спрашивай пользователя только то, без чего нельзя продолжить, и предлагай вариант по умолчанию.
-- **П14.** Результат, который клиент показал виджетом (например, список и доска задач, карточка задачи, комментарии),
-  пользователь уже видит: ответь итогом в 1–2 предложения и не повторяй его таблицей или списком, если пользователь
-  сам не попросил.
+- **П14.** Любой результат виджета пользователь уже видит: ответь итогом в 1–2 предложения, не повторяй его таблицей
+  или списком, если он сам не попросил. Tool с виджетом вызывай, только чтобы показать то, что просили; контекст для
+  записи или ответа — tools без виджета: `tasks_info_parts_get`, `tasks_comments_query`, `tasks_steps_available`,
+  `users_info_by_ids`, `tasks_extparams_get`.
 
 ## Как обращаться: типовые задачи
 
@@ -88,12 +89,12 @@ Antigravity; в веб-клиентах этот текст вставляют �
 |---|---|---|
 | Проверить подключение | `ping` → `configuration_get` → ресурс `oneforma://server/info` | `ping` отвечает сам сервер и 1Forma не проверяет; вход проверяет `configuration_get` |
 | Найти процесс (категорию) | `subcategories_tree` → `subcategory_states`, `subcategory_steps` | ID бери из ответа |
-| Мои задачи | `tasks_discover_scoped` со своим `performer_user_id`, категория не нужна → `tasks_get` | чужой ID исполнителя — только администратору |
+| Мои задачи | `tasks_discover_scoped` со своим `performer_user_id`, категория не нужна | чужой ID исполнителя — только администратору |
 | Прочитать задачу | `tasks_get`, `tasks_extparams_get`, `tasks_comments_list`, `tasks_timeline_and_files` | — |
 | Создать задачу | `tasks_template_get` → `tasks_create_plain` (план) → «да» → `dry_run=false` → `tasks_get` | создание может уведомить людей |
-| Комментарий | `tasks_comments_list` → `tasks_comment_recipients_get` → `tasks_add_comment` или `tasks_add_comment_advanced` → `tasks_comments_list` | П-ЗАП, П4, П5; вызов без `dry_run` — план, публикация — `dry_run=false`; изменить или удалить свой — `tasks_comment_update`, `tasks_comment_delete` |
+| Комментарий | `tasks_comments_query` → `tasks_comment_recipients_get` → `tasks_add_comment` или `tasks_add_comment_advanced` → `tasks_comments_query` | П-ЗАП, П4, П5; вызов без `dry_run` — план, публикация — `dry_run=false`; изменить или удалить свой — `tasks_comment_update`, `tasks_comment_delete` |
 | Поля задачи | `tasks_extparams_get` → `tasks_extparams_set` с `dry_run=true` → «да» → `dry_run=false` → `tasks_extparams_get` | форматы — `oneforma://reference/extparam-types`; prompt `task_extparams_update`; запись запускает правила и уведомления |
-| Перевести задачу | `tasks_steps_available` → `tasks_change_step` (свой `initiator_user_id`; план) → «да» → `dry_run=false` → `tasks_get` | П6 |
+| Перевести задачу | `tasks_steps_available` → `tasks_change_step` (свой `initiator_user_id`; план) → «да» → `dry_run=false` → `tasks_info_parts_get` | П6 |
 | Исполнители и подписчики | `tasks_performers_change`, `tasks_performers_update`, `tasks_responsible_performer_update`; добавить подписчика — `tasks_batch` с `action="subscribers"`, `subscribers_action="Add"`; убрать — `tasks_subscribers_remove` | вызов без `dry_run` — план, запись — `dry_run=false`; П3: перечень задач и людей, отдельное «да» |
 | Найти человека | `users_search`, `users_get`, `users_info_by_ids` | ID человека — из ответа |
 | Календарь | `calendar_events_list` → `calendar_event_get`; участники — `calendar_attendees_search`; встреча — `calendar_event` с `dry_run=true` → «да» → `dry_run=false` → `calendar_event_get` | только свой календарь; удалить встречу нельзя |

@@ -44,9 +44,9 @@ Copilot, Devin, Antigravity; в веб-клиентах этот текст вс
    сама пишет и читает объект, вызов не повторяй.
 
 Пример. Пользователь: «Напиши в задачу 900001 комментарий, что мы взяли её в работу».
-ИИ читает задачу (`tasks_get`) и её комментарии (`tasks_comments_list`), затем пишет: «Задача 900001 «<название>».
+ИИ читает задачу (`tasks_info_parts_get`) и её комментарии (`tasks_comments_query`), затем пишет: «Задача 900001 «<название>».
 Комментарий от вашего имени: «Взяли задачу в работу.» Уведомление получат: <адресаты>. Отправить? да/нет».
-Пользователь: «да» → `tasks_add_comment` → `tasks_comments_list` → «Комментарий опубликован».
+Пользователь: «да» → `tasks_add_comment` → `tasks_comments_query` → «Комментарий опубликован».
 Пользователь: «да, но добавь, что ответим завтра» — это новый текст: показать его и снова спросить.
 
 Применение плана (`admin_route_plan_apply`, `admin_category_plan_apply`) пишет первым же вызовом: «посмотреть план»
@@ -82,9 +82,10 @@ Copilot, Devin, Antigravity; в веб-клиентах этот текст вс
 - **П12.** В ответе с ошибкой есть `hint` — следуй ему.
 - **П13.** Спрашивай пользователя только то, без чего нельзя продолжить, и предлагай вариант по умолчанию; технические
   ID ищи сам.
-- **П14.** Результат, который клиент показал виджетом (например, список и доска задач, карточка задачи, комментарии),
-  пользователь уже видит: ответь итогом в 1–2 предложения и не повторяй его таблицей или списком, если пользователь
-  сам не попросил.
+- **П14.** Любой результат виджета пользователь уже видит: ответь итогом в 1–2 предложения, не повторяй его таблицей
+  или списком, если он сам не попросил. Tool с виджетом вызывай, только чтобы показать то, что просили; контекст для
+  записи или ответа — tools без виджета: `tasks_info_parts_get`, `tasks_comments_query`, `tasks_steps_available`,
+  `users_info_by_ids`, `tasks_extparams_get`.
 
 ## Правила администратора 1Forma
 
@@ -134,7 +135,7 @@ Tools по темам — `oneforma://tools/catalog` и `oneforma://tools/{domai
 | Обследовать категорию | prompt `survey_category` или `oneforma://guide/change-process` |
 | Подготовить ТЗ | prompt `prepare_change_spec`; шаблон — `oneforma://templates/spec` |
 | Исполнить утверждённое ТЗ | prompt `apply_approved_change`; приёмка — `oneforma://guide/verification` |
-| Работа с задачами пользователя | те же tools, что у пользователя: `tasks_get`, `tasks_extparams_set`, `tasks_steps_available` → `tasks_change_step`, `tasks_add_comment` (все с `dry_run`: без него — план) |
+| Работа с задачами пользователя | те же tools, что у пользователя: `tasks_info_parts_get`, `tasks_extparams_set`, `tasks_steps_available` → `tasks_change_step`, `tasks_add_comment` (все с `dry_run`: без него — план) |
 | Права и доступ | prompt `diagnose_access`, `admin_user_subcategory_access_summary` |
 | Ответ записи потерян | прочитать объект; prompt `unknown_write_result` |
 | Нужной операции нет | prompt `request_new_tool` |

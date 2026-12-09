@@ -7,8 +7,8 @@ description: "Правила работы с «Первой Формой» (1For
 
 # Работа с «Первой Формой» (1Forma) через MCP
 
-Правила ИИ-агента проекта. Их читают Codex, Claude Code, Grok Build (бывший Cursor), GitHub Copilot, Devin,
-Antigravity; в веб-клиентах его вставляют в инструкции проекта.
+Правила ИИ-агента проекта. Их читают Codex, Claude Code, Grok Build, GitHub Copilot, Devin, Antigravity; в
+веб-клиентах их вставляют в инструкции проекта.
 
 ## Назначение и начало сессии
 
@@ -100,6 +100,7 @@ Antigravity; в веб-клиентах его вставляют в инстр�
 | Календарь | `calendar_events_list` → `calendar_event_get`; участники — `calendar_attendees_search`; встреча — `calendar_event` с `dry_run=true` → «да» → `dry_run=false` → `calendar_event_get` | только свой календарь |
 | Файлы | `files_download` без `save_path` — только тип и размер; файл в поле задачи — `tasks_extparams_set` со значением `content_base64` до 15 МБ | содержимое файла не получить — открыть в 1Forma; `files_upload` недоступен (`not_available_in_http_mode`) |
 | Мои подписи | `user_signature_tasks_for_accept_get`, `task_signature_history_get` | — |
+| Маршрут и подписи задачи | `tasks_mainroute_get` — один вызов: маршрут или схема категории, переходы, подписи | контекст — tools без виджета (П14) |
 | Ответ записи потерян | прочитать объект; prompt `unknown_write_result` | запись не повторять |
 | Нужной операции нет | prompt `request_new_tool` | П7 |
 
@@ -109,12 +110,12 @@ Antigravity; в веб-клиентах его вставляют в инстр�
 ## Ресурсы и prompts
 
 - `oneforma://server/info` — свой ID и роль, версия сервера;
-- `oneforma://guide/start` — порядок работы, чтение и запись, ошибки;
-- `oneforma://guide/platform` — устройство платформы: разделы, категории, поля, маршрут;
-- `oneforma://instance/facts` — задержки прав и маршрута, время базы;
-- `oneforma://reference/extparam-types` — типы полей и формат значений;
-- `oneforma://reference/limits` — пределы размеров и числа записей;
-- `oneforma://tools/catalog`, `oneforma://tools/{domain}` — ваши tools по темам.
+- `oneforma://guide/start` — порядок работы и ошибки;
+- `oneforma://guide/platform` — устройство платформы;
+- `oneforma://instance/facts` — задержки прав и маршрута;
+- `oneforma://reference/extparam-types` — типы полей и значения;
+- `oneforma://reference/limits` — пределы размеров;
+- `oneforma://tools/catalog`, `oneforma://tools/{domain}` — tools по темам.
 
 Настройка или обновление проекта — `project_setup_get` (по просьбе «Настрой проект»).
 
@@ -133,4 +134,4 @@ Prompts — готовый порядок работы; запускает их 
 ## Сверка
 
 Правила сверены с сервером 2.7 (08.12.2026). При расхождении главнее `instructions`, ресурсы и список tools сервера;
-для обновления правил скажите агенту «Настрой проект» — он сверит файл с сервером.
+для обновления скажите агенту «Настрой проект».

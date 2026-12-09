@@ -140,6 +140,7 @@ Tools по темам — `oneforma://tools/catalog` и `oneforma://tools/{domai
 | Исполнить утверждённое ТЗ | prompt `apply_approved_change`; приёмка — `oneforma://guide/verification` |
 | Создать задачу | `tasks_template_get` с `draft` из всего названного показывает форму: попроси заполнить и нажать «Создать один раз» (это согласие); не пиши, что формы не видно, поля в чате не собирай, план не показывай, `tasks_create`/`tasks_create_plain` не вызывай; без виджетов `tasks_create_plain` с `dry_run` → «да» |
 | Работа с задачами пользователя | те же tools, что у пользователя: `tasks_info_parts_get`, `tasks_extparams_set`, `tasks_steps_available` → `tasks_change_step`, `tasks_add_comment` (все с `dry_run`: без него — план) |
+| Маршрут и подписи задачи | `tasks_mainroute_get` — один вызов: маршрут (или схема категории), переходы и подписи в одном виджете; контекст — tools без виджета (П14) |
 | Права и доступ | prompt `diagnose_access`, `admin_user_subcategory_access_summary` |
 | Ответ записи потерян | прочитать объект; prompt `unknown_write_result` |
 | Нужной операции нет | prompt `request_new_tool` |

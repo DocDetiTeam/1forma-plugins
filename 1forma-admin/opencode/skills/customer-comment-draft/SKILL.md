@@ -35,8 +35,8 @@ disable-model-invocation: true
 Автор комментария — вошедший; от имени другого — только администратор 1Forma и только по поручению.
 
 Порядок:
-1. `tasks_get(task_id={task_id})` — заказчик, исполнители, состояние.
-2. `tasks_comments_list(task_id={task_id})` — переписка: открытые вопросы, на что отвечаешь, кто ждёт ответа.
+1. `tasks_info_parts_get(task_id={task_id})` — заказчик, исполнители, состояние.
+2. `tasks_comments_query(payload)` с `task_id={task_id}` в `payload` — переписка: открытые вопросы, на что отвечаешь, кто ждёт ответа.
 3. Черновик: коротко, по делу, обычным языком; без сроков и дат, если пользователь их не задал; без подробностей настройки и ID, которые адресату ничего не говорят.
 4. Покажи черновик и предложи: адресатов, флаг «требует ответа» (да или нет), ответом на какой комментарий публиковать. Черновик — не публикация: сам не публикуй.
 
@@ -44,7 +44,7 @@ disable-model-invocation: true
 - без адресатов и флага — `tasks_add_comment(task_id={task_id}, text, dry_run=True)`;
 - с адресатами, флагом или ответом на комментарий — `tasks_add_comment_advanced(task_id={task_id}, text, recipient_ids, needs_answer, in_reply_to_comment_id, dry_run=True)`.
 Публикация — только по прямому поручению пользователя на этот текст, тем же вызовом с теми же аргументами и `dry_run=False`, один раз: `tasks_add_comment(task_id={task_id}, text, dry_run=False)` или `tasks_add_comment_advanced(task_id={task_id}, text, recipient_ids, needs_answer, in_reply_to_comment_id, dry_run=False)`.
-Read-back: `tasks_comments_list(task_id={task_id})` — комментарий есть, текст и адресаты совпали.
+Read-back: `tasks_comments_query(payload)` с `task_id={task_id}` в `payload` — комментарий есть, текст и адресаты совпали.
 
 Помни: дополнение к своему открытому вопросу публикуй без `in_reply_to_comment_id` на свой же комментарий — иначе вопрос перестанет ждать ответа.
 

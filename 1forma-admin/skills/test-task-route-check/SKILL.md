@@ -43,7 +43,7 @@ disable-model-invocation: true
 
 После явного согласия:
 1. `tasks_create(subcat_id={subcat_id}, title, marker, dry_run=False)` — задача с пометкой «[ТЕСТ]» в заголовке и служебной строкой маркера в конце текста (её проверяет защищённая уборка). Заголовок — до 100 символов, описание не передавай: текст задачи читается первыми 500 символами, длинный текст скроет строку маркера и от чтения, и от уборки. Вызывай один раз. ID новой задачи — `task_id` ответа, а если он пуст — `response.value`; `readback_error: task_create_readback_unavailable` при `ok: true` — не сбой, создание не повторяй. Запомни ID и маркер.
-2. Для каждого перехода пути: `tasks_steps_available(task_id)` — нужный переход есть в списке → план `tasks_change_step(task_id, step_id, initiator_user_id, dry_run=True)` с ID своей учётной записи (в нём имя перехода) → `tasks_change_step(task_id, step_id, initiator_user_id, dry_run=False)` → `tasks_get(task_id)`: состояние, исполнители, поля.
+2. Для каждого перехода пути: `tasks_steps_available(task_id)` — нужный переход есть в списке → план `tasks_change_step(task_id, step_id, initiator_user_id, dry_run=True)` с ID своей учётной записи (в нём имя перехода) → `tasks_change_step(task_id, step_id, initiator_user_id, dry_run=False)` → `tasks_info_parts_get(task_id)`: состояние, исполнители, поля.
 3. Переход недоступен — стоп: не обходи его сменой статуса пакетной операцией и не выполняй от имени другого.
 4. Переход от имени исполнителя — `tasks_change_step_impersonated(task_id, step_id, impersonated_user_id, technical_user_id)`, где `technical_user_id` — ID своей учётной записи: на общем сервере только администратору 1Forma, только при отдельном согласии на этот шаг и если этого требует согласованное ТЗ.
 

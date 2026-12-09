@@ -5,14 +5,14 @@
   },
   "metadata": {
     "description": "Плагины «Первой Формы» (1Forma): сервер MCP с входом по OAuth, правила и сценарии для сотрудников и администраторов.",
-    "version": "2.7.0"
+    "version": "2.7.1"
   },
   "plugins": [
     {
       "name": "1forma",
       "source": "./1forma",
       "description": "«Первая Форма» (1Forma) для сотрудников: сервер MCP с входом по OAuth, правила «запись только после вашего «да»» и готовые сценарии (skills) для задач, календаря и комментариев.",
-      "version": "2.7.0",
+      "version": "2.7.1",
       "author": {
         "name": "DocDetiTeam"
       },
@@ -27,7 +27,7 @@
       "name": "1forma-admin",
       "source": "./1forma-admin",
       "description": "«Первая Форма» (1Forma) для администраторов 1Forma: сервер MCP с входом по OAuth, все tools сервера, правила записи и сценарии (skills) обследования и изменения процессов.",
-      "version": "2.7.0",
+      "version": "2.7.1",
       "author": {
         "name": "DocDetiTeam"
       },

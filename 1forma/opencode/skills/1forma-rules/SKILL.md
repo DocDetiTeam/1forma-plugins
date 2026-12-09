@@ -88,16 +88,16 @@ Antigravity; в веб-клиентах этот текст вставляют �
 | Задача | Tools по порядку | Оговорка |
 |---|---|---|
 | Проверить подключение | `ping` → `configuration_get` → ресурс `oneforma://server/info` | `ping` отвечает сам сервер и 1Forma не проверяет; вход проверяет `configuration_get` |
-| Найти процесс (категорию) | `subcategories_tree` → `subcategory_states`, `subcategory_steps` | ID бери из ответа |
+| Найти процесс (категорию) | `subcategories_tree` → `subcategory_states`, `subcategory_steps` | — |
 | Мои задачи | `tasks_discover_scoped` со своим `performer_user_id`, категория не нужна | чужой ID исполнителя — только администратору |
 | Прочитать задачу | `tasks_get`, `tasks_extparams_get`, `tasks_comments_list`, `tasks_timeline_and_files` | — |
-| Создать задачу | `tasks_template_get` с `draft` → форма, жди её; без виджетов `tasks_create_plain` → «да» | может уведомить людей |
+| Создать задачу | `tasks_template_get` с `draft` → форма сама создаёт: жди её, `tasks_create`/`tasks_create_plain` не вызывай; без виджетов `tasks_create_plain` → «да» | уведомит людей |
 | Комментарий | `tasks_comments_query` → `tasks_comment_recipients_get` → `tasks_add_comment` или `tasks_add_comment_advanced` → `tasks_comments_query` | П-ЗАП, П4, П5; вызов без `dry_run` — план, публикация — `dry_run=false`; изменить или удалить свой — `tasks_comment_update`, `tasks_comment_delete` |
 | Поля задачи | `tasks_extparams_get` → `tasks_extparams_set` с `dry_run=true` → «да» → `dry_run=false` → `tasks_extparams_get` | форматы — `oneforma://reference/extparam-types`; prompt `task_extparams_update`; запись запускает правила и уведомления |
 | Перевести задачу | `tasks_steps_available` → `tasks_change_step` (свой `initiator_user_id`; план) → «да» → `dry_run=false` → `tasks_info_parts_get` | П6 |
 | Исполнители и подписчики | `tasks_performers_change`, `tasks_performers_update`, `tasks_responsible_performer_update`; добавить подписчика — `tasks_batch` с `action="subscribers"`, `subscribers_action="Add"`; убрать — `tasks_subscribers_remove` | вызов без `dry_run` — план, запись — `dry_run=false`; П3: перечень задач и людей, отдельное «да» |
 | Найти человека | `users_search`, `users_get`, `users_info_by_ids` | ID человека — из ответа |
-| Календарь | `calendar_events_list` → `calendar_event_get`; участники — `calendar_attendees_search`; встреча — `calendar_event` с `dry_run=true` → «да» → `dry_run=false` → `calendar_event_get` | только свой календарь; удалить встречу нельзя |
+| Календарь | `calendar_events_list` → `calendar_event_get`; участники — `calendar_attendees_search`; встреча — `calendar_event` с `dry_run=true` → «да» → `dry_run=false` → `calendar_event_get` | только свой календарь |
 | Файлы | `files_download` без `save_path` — только тип и размер файла; файл в поле задачи — `tasks_extparams_set` со значением `content_base64` до 15 МБ | содержимое файла через общий сервер не получить — открыть файл в 1Forma; `files_upload` недоступен (`not_available_in_http_mode`) |
 | Мои подписи | `user_signature_tasks_for_accept_get`, `task_signature_history_get` | — |
 | Ответ записи потерян | прочитать объект; prompt `unknown_write_result` | запись не повторять |
